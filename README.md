@@ -8,7 +8,7 @@ A customer-facing website for a Geelong residential builder, covering services, 
 
 ![Precision Residential Construction homepage](assets/website-homepage.png)
 
-*Retained project view. The [evidence index](docs/evidence.md) contains the full published sequence and its historical context.*
+*Homepage for a paid client project. The [structured quote form](assets/website-quote-crm.png) shows the handoff into the enquiry workflow. In the [recorded commissioning test](docs/delivery.md), one labelled enquiry reached the owner and received a reply.*
 
 ## How it works
 
