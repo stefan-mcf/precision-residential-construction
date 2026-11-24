@@ -88,4 +88,5 @@ The static snapshot includes already-public business contact details and project
 
 - [Delivery notes](docs/delivery.md)
 - [Evidence index](docs/evidence.md)
+- [SM Systems case study](https://smsystems.au/work/precision-residential-construction/)
 - [prconstruction.au](https://prconstruction.au/)
