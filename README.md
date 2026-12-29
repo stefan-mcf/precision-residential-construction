@@ -1,92 +1,55 @@
-# Precision Residential Construction Website
+# Precision Residential Construction
 
-A customer-facing website for a Geelong residential builder, covering services, completed projects, direct contact and structured quote enquiries.
+[![Site checks](https://github.com/stefan-mcf/precision-residential-construction/actions/workflows/validate.yml/badge.svg)](https://github.com/stefan-mcf/precision-residential-construction/actions/workflows/validate.yml)
 
-**Status:** Delivered paid-client website, with a public source snapshot and production-delivery evidence.
+**Residential building website and quote enquiries on Cloudflare Pages**
 
-**My contribution:** Discovery, content structure, design, implementation, production launch and lead capture.
+Precision Residential Construction is a Geelong builder. Homeowners can compare completed projects, check which services are available and request a quote by phone, email or an online form.
 
-![Precision Residential Construction homepage](assets/website-homepage.png)
+The paid project included site design and development, the launch on Cloudflare Pages and a quote workflow in n8n. During [commissioning](docs/delivery.md#commissioning), **the owner received a labelled test enquiry and replied directly**.
 
-*Homepage for a paid client project. The [structured quote form](assets/website-quote-crm.png) shows the handoff into the enquiry workflow. In the [recorded commissioning test](docs/delivery.md), one labelled enquiry reached the owner and received a reply.*
+[Client website](https://prconstruction.au/) · [Quote requests](#quote-requests) · [Delivery notes](docs/delivery.md) · [Local checks](#local-checks)
 
-## How it works
+![Desktop homepage with a photograph of the builder’s work and links to request a quote or call the builder.](assets/website-homepage.png)
 
-### Project brief
+The [mobile layout](assets/website-mobile.png) keeps the quote link in reach while visitors browse six services, an [exterior renovation](assets/website-before-after.png) and the [project gallery](assets/website-projects.png). Phone and email links let visitors contact the builder even when the form is unavailable.
 
-Precision Residential Construction needed a credible web presence that made its work easy to inspect and made contacting the builder straightforward on desktop and mobile.
+## Quote requests
 
-The site leads with completed residential work, then moves through core services, a before-and-after transformation, recent projects and a quote form. Phone and email actions remain available throughout the page.
+A homeowner can describe the job, specify a suburb and timeframe, then ask for a call, text or email. Anyone unsure which service to request can select “Other / Not sure”.
 
-### Content and interaction design
+![Blank quote form with contact details, service type, timeframe, preferred reply method and space to describe the project.](assets/website-quote-form.png)
 
-#### Services
+| Stage | Behaviour | Evidence |
+| :--- | :--- | :--- |
+| **Contact details** | The form requires a phone number for every enquiry. Selecting email as the reply method also requires an address. | [Browser checks](tests/site.spec.mjs) |
+| **Submission** | On the production domain, the browser posts eight customer fields and three source fields as JSON. It clears the form only when the HTTP request succeeds and n8n acknowledges it. | [Form and submit handler](site/index.html) |
+| **Owner notification** | At launch, n8n recorded the enquiry and sent the builder an internal email through Zoho Mail. | [Commissioning record](docs/delivery.md#commissioning) |
 
-Six service areas are presented in plain language: decking, framing, pergolas, renovations, cladding and exterior carpentry.
+The browser disables the send button while it waits. If a request times out, n8n may already have recorded it. The form keeps the visitor’s details and suggests calling or emailing the builder before sending a second enquiry.
 
-#### Project presentation
+## Local checks
 
-The photography is organised around outcomes rather than a generic gallery. A before-and-after comparison shows the exterior change directly, while recent projects carry short contextual descriptions.
+This copy includes changes to the [tablet layout](docs/delivery.md#website-layout) and [form validation](docs/delivery.md#quote-form) made after launch. The form sends enquiries only when the page runs at `https://prconstruction.au`.
 
-#### Quote intake
+Open the local `site/index.html` in a browser. Enter sample details, choose **Email** as the reply method and leave the address blank. Select **Check Enquiry**. The form should flag the missing address. Enter `test@example.invalid` and try again. The preview should confirm that no enquiry was sent.
 
-The enquiry form captures the details needed for a useful first response:
+With Node.js 24 and npm, run the [static checks](scripts/validate-site.mjs) without installing packages.
 
-- name and contact details;
-- project suburb;
-- service type;
-- expected timeframe;
-- preferred contact method;
-- project description.
-
-The form submits to a production n8n webhook. The workflow records the enquiry
-and sends an internal notification through the configured business-email path.
-A labelled commissioning enquiry reached the business owner and received a
-direct reply.
-
-## Implementation
-
-[`site/index.html`](site/index.html) and [`site/assets`](site/assets/) contain the deployed static site snapshot. Contact details and project photography are already public on the live client website and are included with permission.
-
-No private correspondence, invoices, analytics exports or customer enquiry records are included.
-
-```text
-site/       deployed static source snapshot
-assets/     selected project screens
-docs/       delivery and privacy notes
-```
-
-[Delivery notes](docs/delivery.md)
-
-## Validation
-
-```bash
+```sh
 npm run validate
 ```
 
-The live site was launched through Cloudflare Pages with the custom
-`prconstruction.au` domain, DNS, SSL and canonical apex routing configured for
-production. Zoho Mail DNS and email authentication support the business-email
-and owner-notification path. The responsive implementation was checked across
-desktop and mobile layouts, including navigation, project media, contact
-actions and form controls.
+The validator checks metadata, section links and image descriptions. A successful run reports 11 quote fields, 11 images and 11 assets.
 
-The repository validator checks the document metadata, responsive viewport,
-quote-form contract, required n8n webhook, referenced assets and image alt
-text. The live commissioning test verifies the customer path beyond the static
-page: the n8n-backed submission was accepted, recorded, delivered to the owner
-and answered.
+For the full suite, install the locked dependencies and Chromium, then run both sets of checks.
 
-This evidence does not claim an automated follow-up sequence, a multi-stage CRM
-pipeline, traffic, rankings, conversion improvement, revenue or ROI.
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
 
-## Scope and current state
+Chromium runs offline with local files, synthetic enquiries and simulated responses. The tests check the quote link at 12 screen widths, keyboard navigation, contact options without JavaScript and recovery after a failed request. No enquiry reaches the builder.
 
-The static snapshot includes already-public business contact details and project photography with permission. Private correspondence, invoices, analytics exports and customer enquiry records are excluded. The live commissioning described above is historical; these local checks do not submit a new enquiry.
-
-## Documentation
-
-- [Delivery notes](docs/delivery.md)
-- [Evidence index](docs/evidence.md)
-- [SM Systems case study](https://smsystems.au/work/precision-residential-construction/)
-- [prconstruction.au](https://prconstruction.au/)
+[Evidence and publication permissions](docs/evidence.md) · [Project case study](https://smsystems.au/work/precision-residential-construction/)

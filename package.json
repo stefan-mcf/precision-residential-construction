@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "validate": "node scripts/validate-site.mjs"
+    "validate": "node scripts/validate-site.mjs",
+    "test:browser": "node --test tests/site.spec.mjs",
+    "test": "npm run validate && npm run test:browser"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
   }
 }
