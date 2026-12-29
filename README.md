@@ -20,11 +20,11 @@ A homeowner can describe the job, specify a suburb and timeframe, then ask for a
 
 ![Blank quote form with contact details, service type, timeframe, preferred reply method and space to describe the project.](assets/website-quote-form.png)
 
-| Stage | Behaviour | Evidence |
-| :--- | :--- | :--- |
-| **Contact details** | The form requires a phone number for every enquiry. Selecting email as the reply method also requires an address. | [Browser checks](tests/site.spec.mjs) |
-| **Submission** | On the production domain, the browser posts eight customer fields and three source fields as JSON. It clears the form only when the HTTP request succeeds and n8n acknowledges it. | [Form and submit handler](site/index.html) |
-| **Owner notification** | At launch, n8n recorded the enquiry and sent the builder an internal email through Zoho Mail. | [Commissioning record](docs/delivery.md#commissioning) |
+| Stage | Enquiry handling |
+| :--- | :--- |
+| [**Contact**](tests/site.spec.mjs) | Every enquiry needs a phone number. Choosing an email reply also requires an email address. |
+| [**Request**](site/index.html) | On the production domain, the browser posts eight customer fields and three source fields as JSON. It clears the form only when the HTTP request succeeds and n8n confirms receipt. |
+| [**Inbox**](docs/delivery.md#commissioning) | At launch, n8n recorded the test enquiry and sent the builder an internal email through Zoho Mail. |
 
 The browser disables the send button while it waits. If a request times out, n8n may already have recorded it. The form keeps the visitor’s details and suggests calling or emailing the builder before sending a second enquiry.
 

@@ -1,10 +1,10 @@
 # Project evidence
 
-| Source | What it records | Limit |
-| :--- | :--- | :--- |
-| [Delivery notes](delivery.md#commissioning) | The original launch and one labelled quote enquiry that reached the owner and received a direct reply. | A single test gives no measure of ongoing delivery or conversion rates. |
-| [Website source](../site/index.html) | Page layout, form fields and submission rules in this revision. | The public copy includes changes after launch. It does not establish which revision is live. |
-| [Local checks](../README.md#local-checks) | Static checks and browser tests with synthetic data and simulated responses. | The tests never send mail or create an enquiry in n8n. |
+| Source | What it shows |
+| :--- | :--- |
+| [Delivery notes](delivery.md#commissioning) | At launch, the owner received one labelled test enquiry and replied directly. A single test cannot measure ongoing delivery or conversion rates. |
+| [Site code](../site/index.html) | The layout, fields and submission rules include changes made after launch. The live version may differ. |
+| [Local checks](../README.md#local-checks) | Static checks and browser tests use local files. Synthetic enquiries and simulated replies exercise the form without sending mail or creating records in n8n. |
 
 ## Website screenshots
 

@@ -22,13 +22,13 @@ With JavaScript disabled, visitors can still read the page and use the phone and
 
 The form uses the same eleven field names for each request, including optional fields left blank.
 
-| Fields | Rules in the repository |
+| Fields | Form rules |
 | :--- | :--- |
-| `full_name`, `phone` | The form rejects blank names, including spaces alone. Phone numbers require 8 to 15 digits and may include a leading plus sign, spaces, parentheses, full stops or hyphens. |
-| `preferred_contact_method`, `email` | Choose phone, SMS or email. An email address is compulsory for email replies. The browser checks the format of any address supplied. |
-| `service_type`, `urgency` | Both are required. The form accepts “Other / Not sure” and includes a timeframe of three months or more. |
-| `suburb`, `message` | The customer can add a location and describe the job. |
-| `lead_source`, `page_variant`, `form_version` | The page supplies these values to identify which form sent the request. |
+| **Name and phone** | The form rejects blank names, including spaces alone. Phone numbers require 8 to 15 digits and may include a leading plus sign, spaces, parentheses, full stops or hyphens. |
+| **Reply** | Choose phone, SMS or email. An email address is compulsory for email replies. The browser checks the format of any address supplied. |
+| **Job** | Service type and timeframe are required. The form accepts “Other / Not sure” and includes a timeframe of three months or more. |
+| **Details** | The customer can add a suburb and describe the job. Both fields are optional. |
+| **Source** | The page supplies the lead source, page variant and form version with each request. |
 
 The [submit handler](../site/index.html) checks the page origin before contacting n8n. On `https://prconstruction.au` it sends a JSON request. All other origins stop after validation and display a preview notice.
 
